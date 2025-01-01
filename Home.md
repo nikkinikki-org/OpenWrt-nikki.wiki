@@ -131,6 +131,8 @@
 
 ```yaml
 log-level: # 对应 `混入选项 -> 全局配置 -> 日志级别`
+mode: # 对应 `混入选项 -> 全局配置 -> 模式`
+find-process-mode: # 对应 `混入选项 -> 全局配置 -> 匹配进程`
 interface-name: # 对应 `混入选项 -> 全局配置 -> 出站接口`
 ipv6: # 对应 `混入选项 -> 全局配置 -> IPv6`
 external-ui: ui
