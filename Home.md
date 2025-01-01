@@ -156,9 +156,9 @@ tun:
   gso: # 对应 `混入选项 -> TUN 配置 -> 通用分段卸载`
   gso-max-size: # 对应 `混入选项 -> TUN 配置 -> 分段最大长度`
   endpoint-independent-nat: # 对应 `混入选项 -> TUN 配置 -> 独立于端点的NAT`
-  device: mihomo
   auto-route: false
   auto-redirect: false
+  auto-detect-interface: false
   dns-hijack: []
 dns:
   enable: true
