@@ -150,6 +150,7 @@ authentication: # 对应 `混入选项 -> 入站配置 -> 覆盖身份验证`
 bind-address: 0.0.0.0
 tun:
   enable: # 对应 `代理配置 -> 透明代理 -> TCP/UDP 代理模式`
+  device: # 对应 `混入选项 -> TUN 配置 -> 设备`
   stack: # 对应 `混入选项 -> TUN 配置 -> 栈`
   mtu: # 对应 `混入选项 -> TUN 配置 -> 最大传输单元`
   gso: # 对应 `混入选项 -> TUN 配置 -> 通用分段卸载`
