@@ -156,11 +156,11 @@ tun:
   mtu: # 对应 `混入选项 -> TUN 配置 -> 最大传输单元`
   gso: # 对应 `混入选项 -> TUN 配置 -> 通用分段卸载`
   gso-max-size: # 对应 `混入选项 -> TUN 配置 -> 分段最大长度`
-  endpoint-independent-nat: # 对应 `混入选项 -> TUN 配置 -> 独立于端点的NAT`
   auto-route: false
   auto-redirect: false
   auto-detect-interface: false
-  dns-hijack: []
+  dns-hijack: #  对应 `混入选项 -> TUN 配置 -> 覆盖 DNS 劫持`
+  endpoint-independent-nat: # 对应 `混入选项 -> TUN 配置 -> 独立于端点的NAT`
 dns:
   enable: true
   enhanced-mode: # 对应 `混入选项 -> DNS 配置 -> DNS 模式`
