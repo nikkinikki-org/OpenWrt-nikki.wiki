@@ -1,4 +1,4 @@
-# MihomoTProxy
+# Nikki
 
 ## [❓常见问题](FAQ)
 
