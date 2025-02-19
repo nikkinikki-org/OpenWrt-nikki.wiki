@@ -62,4 +62,4 @@
 
 ## 自动下载面板/GeoX数据失败，我想手动上传面版/GeoX 数据库，应该怎么做？
 
-插件并没有提供相关功能，但是你可以通过 SFTP 上传，面版在`/etc/mihomo/run/ui`下，GeoX 数据库在`/etc/mihomo/run`下，上传到对应位置并正确命名即可。
+插件并没有提供相关功能，但是你可以通过 SFTP 上传，面版在`/etc/nikki/run/ui`下，GeoX 数据库在`/etc/nikki/run`下，上传到对应位置并正确命名即可。
