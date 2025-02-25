@@ -1,5 +1,9 @@
 # ❓常见问题
 
+## 升级/重装时提示`Existing conffile is different from the conffile in the new package.`
+
+忽略即可，如果想知道为什么又看不懂，请善用翻译。
+
 ## 打不开/版本号不显示/状态显示错误/找不到新增功能等一切与LuCI界面相关的问题
 
 尝试清理浏览器缓存/使用无痕模式/更换浏览器打开。
