@@ -8,7 +8,7 @@
 
 <details>
   <summary>插件配置</summary>
-  <img src="https://github.com/user-attachments/assets/e7c4a41a-6101-4764-97f0-3e104f679703">
+  <img src="https://github.com/user-attachments/assets/c2ce3576-00cd-4475-b9ef-d52376549b41">
 </details>
 <details>
   <summary>配置文件</summary>
