@@ -146,8 +146,8 @@
 ### 关于绕过资源控制组的说明
 
 1. 默认情况下，系统会使用`cgroupv2`，`procd`会创建和管理各个init.d服务（需声明`USE_PROCD`且使用`procd`的api启动）的资源控制组。
-2. 但当用户安装了`cgroupfs-mount`后，将系统使用`cgroupv1`，此时`procd`中与`cgroupv2`相关的功能会失效，从而导致绕过资源控制组功能失效。
-3. 可以通过重新挂载`cgroupv2`或卸载`cgroupfs-mount`来恢复此功能，但`docker`可能会受影响，
+2. 但当用户的固件编译时启用了`dockerd`的`DOCKER_CGROUP_OPTIONS`选项的时，系统将使用`cgroupv1`，此时`procd`中与`cgroupv2`相关的功能会失效，从而导致绕过资源控制组功能失效。
+3. 可以通过重新挂载`cgroupv2`（需挂载到`/sys/fs/cgroup`，因为`procd`是硬编码的路径）或卸载`cgroupfs-mount`来恢复此功能，但`docker`可能会受影响，
 
 ### 关于核心日志的说明
 
