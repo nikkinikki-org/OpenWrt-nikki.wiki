@@ -1,5 +1,9 @@
 # 📃 更新日志
 
+## v1.21.2
+
+- 变更：兼容 dockerd（cgroupfs-mount）。
+
 ## v1.21.1
 
 - 修复：从配置文件中获取 UI/API 参数，解决未混入相关参数时无法打开/更新面版的问题。
@@ -152,7 +156,7 @@
 
 ## v1.9.2
 
-- 修复：修复`TPROXY 模式`与 dockerd（kmod-br-netfilter）的兼容问题
+- 变更：兼容 dockerd（kmod-br-netfilter）
 
 ## v1.9.1
 
