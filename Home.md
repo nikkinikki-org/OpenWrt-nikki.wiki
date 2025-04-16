@@ -91,10 +91,10 @@
 
 此标签用于配置插件的代理行为
 
-#### 透明代理
+#### 代理配置
 
-- 启用：是否启用透明代理。
-- TCP/UDP 代理模式：设置TCP/UDP透明代理模式，TCP可选Redirect/TPROXY/TUN，UDP可选TPROXY/TUN。
+- 启用：是否启用代理。
+- TCP/UDP 代理模式：设置 TCP/UDP 代理模式，TCP 可选 Redirect/TPROXY/TUN，UDP 可选 TPROXY/TUN。
 - IPv4/IPv6 DNS 劫持：是否启用 IPv4/IPv6 DNS 劫持。
 - IPv4/IPv6 代理：是否启用 IPv4/IPv6 代理。
 
