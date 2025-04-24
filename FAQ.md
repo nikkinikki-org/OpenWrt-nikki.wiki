@@ -58,7 +58,7 @@
 
 ## iPhone 等设备在透明代理下高耗电
 
-通过配置`TCP Keep Alive 空闲`和`TCP Keep Alive 间隔`可以解决，`TCP Keep Alive 间隔`设置为`600`，`TCP Keep Alive 空闲`设置为15。
+通过配置`TCP Keep Alive 空闲`和`TCP Keep Alive 间隔`可以解决，`TCP Keep Alive 空闲`设置为`600`，`TCP Keep Alive 间隔`设置为15。
 
 ## 开启`绕过中国大陆 IP`后，谷歌商店无法下载
 
