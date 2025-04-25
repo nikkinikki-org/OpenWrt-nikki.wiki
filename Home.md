@@ -8,7 +8,7 @@
 
 <details>
   <summary>插件配置</summary>
-  <img src="https://github.com/user-attachments/assets/c2ce3576-00cd-4475-b9ef-d52376549b41">
+  <img src="https://github.com/user-attachments/assets/fd6eedc0-bad4-4ef2-b947-cd86685c366a">
 </details>
 <details>
   <summary>配置文件</summary>
@@ -16,11 +16,11 @@
 </details>
 <details>
   <summary>混入选项</summary>
-  <img src="https://github.com/user-attachments/assets/bfe1837d-89f5-4ea0-b07f-1bcde409ec47">
+  <img src="https://github.com/user-attachments/assets/d86db5b8-8177-4685-b9e7-611f9274e789">
 </details>
 <details>
   <summary>代理配置</summary>
-  <img src="https://github.com/user-attachments/assets/8d97e408-95bb-4312-814a-cd93e968264c">
+  <img src="https://github.com/user-attachments/assets/71ee837c-da51-43a4-b875-f4447fac537d">
 </details>
 <details>
   <summary>编辑器</summary>
@@ -28,7 +28,7 @@
 </details>
 <details>
   <summary>日志</summary>
-  <img src="https://github.com/user-attachments/assets/20f5dea2-2783-49ba-bb6a-0c8719644581">
+  <img src="https://github.com/user-attachments/assets/032d8044-0c48-4d83-b081-4753f4f2d3d6">
 </details>
 
 ## ⚙️界面介绍
@@ -97,6 +97,7 @@
 - TCP/UDP 代理模式：设置 TCP/UDP 代理模式，TCP 可选 Redirect/TPROXY/TUN，UDP 可选 TPROXY/TUN。
 - IPv4/IPv6 DNS 劫持：是否启用 IPv4/IPv6 DNS 劫持。
 - IPv4/IPv6 代理：是否启用 IPv4/IPv6 代理。
+- Fake-IP Ping 劫持：是否启用 Fake-IP Ping 劫持。
 
 #### 路由器代理
 
@@ -118,8 +119,8 @@
 #### 访问控制说明
 
 1. 同一行内不同的列之间取`或`
-2. 如未匹配任何规则时，一定不代理
-3. 如为添加任何规则时，一定不代理
+2. 流量未匹配到任何规则时，将不被代理
+3. 访问控制未添加任何规则时，任何流量都将不被代理
 
 #### 绕过
 
@@ -150,8 +151,8 @@
 
 ### 关于追加规则的说明
 
-1. 初衷为追加临时的规则或补充订阅的规则，如需追加较多的规则，推荐自行编写文件，使用`proxy-provider`将加载订阅的节点。
-2. 你也可以通过混入文件来追加，使用`nikki-rules`而非`rules`作为键。
+1. 初衷是为了追加临时的规则或补充订阅的规则，如需追加较多的规则，推荐自行编写文件，使用`proxy-provider`将加载订阅的节点。
+2. 你也可以通过混入文件来追加，使用`nikki-rules`而非`rules`作为键，注意此时需关闭`追加规则`。
 
 ### 关于DNS劫持的说明
 
@@ -166,7 +167,8 @@
 
 1. 默认情况下，系统会使用`cgroupv2`，`procd`会创建和管理各个init.d服务（需声明`USE_PROCD`且使用`procd`的api启动）的控制组。
 2. 但当用户的固件编译时启用了`dockerd`的`DOCKER_CGROUP_OPTIONS`选项，系统将使用`cgroupv1`，此时`procd`中与`cgroupv2`相关的功能会失效，从而导致绕过资源控制组功能失效。
-3. 可以通过重新挂载`cgroupv2`（需挂载到`/sys/fs/cgroup`，因为`procd`是硬编码的路径）或卸载`cgroupfs-mount`来恢复此功能，但`docker`可能会受影响，
+3. 可以通过重新挂载`cgroupv2`（需挂载到`/sys/fs/cgroup`）或卸载`cgroupfs-mount`来恢复此功能，但`docker`可能会受影响。
+4. 如情况允许，推荐将`docker`迁移到其它机器，或者用`podman`来代替。
 
 ### 关于核心日志的说明
 
