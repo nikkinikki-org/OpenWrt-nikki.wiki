@@ -14,6 +14,12 @@
 2. 出现此情况通常是因为设备性能不足或配置文件过于复杂，可以通过在路由器Shell运行`uci set nikki.proxy.tun_timeout=60 && uci commit`，调整超时时长，`60`可以改为你需要的数字。
 3. 也有可能时因为核心启动失败，请查看核心日志进行确认。
 
+## 插件日志提示`hijack failed`
+
+1. 确认[环境](https://github.com/nikkinikki-org/OpenWrt-nikki?tab=readme-ov-file#prerequisites)符合要求
+2. 确保[依赖](https://github.com/nikkinikki-org/OpenWrt-nikki?tab=readme-ov-file#dependencies)正确安装
+3. 确保kmod正确加载（运行`lsmod | grep -e '^inet_diag' -e '^nft_socket' -e '^nft_tproxy' -e '^tun'`，正确加载的情况下，会输出四条信息，缺少则为未正确加载，建议更换固件）
+
 ## 核心日志中出现直连无法连接的日志
 
 如果不影响正常上网，忽略即可，原因出在远端，可能是因为：应用/网站的祖传代码、域名不正确、域名未正确配置解析、相关服务已下线等等，只不过是你不走透明代理时看不到这些日志现在能看到了而已。
