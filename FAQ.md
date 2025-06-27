@@ -85,9 +85,10 @@
 
 ## 如何更换核心？
 
-核心位于`/usr/bin/mihomo`，自行下载你想要的核心替换即可。以下是x86_64平台替换Alpha版本的命令，可供参考。
+核心位于`/usr/bin/mihomo`，自行下载你想要的核心替换即可。以下是x86_64平台替换为Alpha/Smart的命令，可供参考。
 
 ```
+# if you want to use the smart core, replace the owner 'MetaCubeX' with 'vernesong'
 # version
 version=$(wget -O - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/version.txt)
 # download
