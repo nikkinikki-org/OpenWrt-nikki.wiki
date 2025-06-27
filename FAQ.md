@@ -83,6 +83,25 @@
 
 这些存在的链并没有使用到（可以通过观察链的计数来判断），仅仅是存在而已。
 
+## 如何更换核心？
+
+核心位于`/usr/bin/mihomo`，自行下载你想要的核心替换即可。以下是x86_64平台替换Alpha版本的命令，可供参考。
+
+```
+# version
+version=$(wget -O - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/version.txt)
+# download
+wget -O mihomo-linux-amd64.gz https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-linux-amd64-$version.gz
+# extract
+gzip -d mihomo-linux-amd64.gz
+# move
+mv mihomo-linux-amd64 /usr/bin/mihomo
+# excutable
+chmod +x /usr/bin/mihomo
+# restart
+service nikki restart
+```
+
 ## 自动下载面板/GeoX数据失败，我想手动上传面版/GeoX 数据库，应该怎么做？
 
 插件并没有提供相关功能，但是你可以通过 SFTP 上传，默认配置下，面版在`/etc/nikki/run/ui`，GeoX 数据库在`/etc/nikki/run`，上传到对应位置并正确命名即可。注意，如果你修改了`外部控制 -> UI 路径`，面板位置需对应调整。
