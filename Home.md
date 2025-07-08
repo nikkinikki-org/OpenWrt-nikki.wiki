@@ -8,27 +8,27 @@
 
 <details>
   <summary>插件配置</summary>
-  <img src="https://github.com/user-attachments/assets/fd6eedc0-bad4-4ef2-b947-cd86685c366a">
+  <img src="https://github.com/user-attachments/assets/66364fba-a7f0-4d9f-895c-029758d0d9d8">
 </details>
 <details>
   <summary>配置文件</summary>
-  <img src="https://github.com/user-attachments/assets/0af10b3b-abe6-43a9-9078-cb55561d85da">
+  <img src="https://github.com/user-attachments/assets/d89ddd7b-3764-4129-9a27-ae0c0c795349">
 </details>
 <details>
-  <summary>混入选项</summary>
-  <img src="https://github.com/user-attachments/assets/d86db5b8-8177-4685-b9e7-611f9274e789">
+  <summary>混入配置</summary>
+  <img src="https://github.com/user-attachments/assets/d32911da-dcbb-43d6-925d-b991b7cfe3e3">
 </details>
 <details>
   <summary>代理配置</summary>
-  <img src="https://github.com/user-attachments/assets/71ee837c-da51-43a4-b875-f4447fac537d">
+  <img src="https://github.com/user-attachments/assets/3a859171-0af9-4a7f-a8b7-ac8083483243">
 </details>
 <details>
   <summary>编辑器</summary>
-  <img src="https://github.com/user-attachments/assets/469708bd-23fe-47d3-b81e-9dc522c2c087">
+  <img src="https://github.com/user-attachments/assets/d4429880-7d56-451d-849d-484f8e5b25a2">
 </details>
 <details>
   <summary>日志</summary>
-  <img src="https://github.com/user-attachments/assets/032d8044-0c48-4d83-b081-4753f4f2d3d6">
+  <img src="https://github.com/user-attachments/assets/5d78c98d-f818-47a0-83dc-c88d007df51a">
 </details>
 
 ## ⚙️界面介绍
@@ -41,20 +41,21 @@
 
 #### 插件配置
 
-- 启用: 是否启用本插件。
-- 选择配置文件：选择要使用的配置文件，可选择使用上传文件或使用订阅链接。
+- 启用: 是否启用插件。
+- 选择配置文件：选择要使用的配置文件，可选择文件或订阅。
 - 启动延迟：开机后首次启动插件前的延迟，单位为秒，空或0代表不延迟。
 - 定时重启&Cron 表达式：定时重启服务，将重新启动核心。
 - 检查配置文件：是否在启动核心前检查配置文件。
 - 快速重载：是否启用快速重载（[说明](#关于快速重载的说明)）。
-- 仅核心：是否仅核心，启用时将禁用混入和代理，仅启动核心
+- 仅核心：是否仅运行核心，启用时将禁用混入和代理，仅启动核心。
 
 #### 核心环境变量配置
 
 - 禁用安全路径检查：启用后代理集/规则集的路径可以配置到非运行目录下。
 - 禁用回环检测：启用后将不再检测和拒绝回环连接。
-- 禁用 quic-go 的通用分段卸载：
-- 禁用 quic-go 的显式拥塞通告：
+- 禁用 quic-go 的通用分段卸载：如字面含义
+- 禁用 quic-go 的显式拥塞通告：如字面含义
+- 跳过系统 IPv6 检查：如字面含义
 
 ### 配置文件
 
@@ -69,16 +70,18 @@
 - 订阅名称：订阅的名称，不可重复。
 - 订阅链接：订阅的链接地址。
 - 用户代理（UA）：下载订阅时使用的用户代理（UA），可手动填写。
-- 优先：优先使用远程/本地，选择远程时，每次都会下载，选择本地时，除非本地文件不存在，否则将不会下载，每次都使用本地文件。
+- 优先：优先使用远程/本地，用于控制启动时是否重新下载订阅；选择远程时，每次都会下载；选择本地时，除非本地文件不存在，否则将不会下载，每次都使用本地文件。
 - 更新：手动更新订阅。
 - 已使用/总量/到期时间：订阅信息，由远端提供。
 - 更新时间：上次更新订阅的时间。
 
 #### 订阅说明
 
-1. 本地文件是指从订阅链接下载后缓存到本地的文件，而不是上传的配置文件。
-2. 更新按钮仅更新本地文件，不会自动重载/重启，如果需要重载/重启，请手动点击重载服务/重启服务按钮。
+1. 本地文件是指从订阅链接下载后缓存到本地的文件，不是指上传的配置文件。
+2. 更新按钮仅更新本地文件，不会自动重载/重启，如果需要重载/重启，请手动点击重载/重启服务按钮。
 3. 如果订阅下载失败，将尝试使用本地文件，如果本地文件不存在，则启动失败。
+4. 订阅下载成功后会校验是否是正确的yaml格式，且必须包含`proxies`或`proxy-providers`，如果校验失败则不会保存。
+5. 当下载失败或校验失败时，会尝试使用本地文件，如果本地文件不存在，则无法启动。
 
 ### 混入配置
 
@@ -90,7 +93,7 @@
 
 ### 代理配置
 
-此标签用于配置插件的代理行为
+此标签用于配置插件的代理行为。
 
 #### 代理配置
 
@@ -113,15 +116,15 @@
 
 #### 访问控制
 
-- 启用：是否启用规则
-- 代理：是否代理匹配规则的流量
-- 其它：用于匹配流量
+- 启用：是否启用规则。
+- 代理：是否代理匹配规则的流量。
+- 其它：用于匹配流量。
 
 #### 访问控制说明
 
-1. 同一行内不同的列之间取`或`
-2. 流量未匹配到任何规则时，将不被代理
-3. 访问控制未添加任何规则时，任何流量都将不被代理
+1. 同一行内不同的列之间取`或`。
+2. 流量未匹配到任何规则时，将不被代理。
+3. 访问控制未添加任何规则时，任何流量都将不被代理。
 
 #### 绕过
 
