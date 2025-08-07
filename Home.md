@@ -8,27 +8,27 @@
 
 <details>
   <summary>插件配置</summary>
-  <img src="https://github.com/user-attachments/assets/66364fba-a7f0-4d9f-895c-029758d0d9d8">
+  <img src="https://github.com/user-attachments/assets/b8183673-ab41-4007-a38c-35276bc03dc2">
 </details>
 <details>
   <summary>配置文件</summary>
-  <img src="https://github.com/user-attachments/assets/d89ddd7b-3764-4129-9a27-ae0c0c795349">
+  <img src="https://github.com/user-attachments/assets/ff707233-6043-4a4e-ab8e-2d6792a75104">
 </details>
 <details>
   <summary>混入配置</summary>
-  <img src="https://github.com/user-attachments/assets/d32911da-dcbb-43d6-925d-b991b7cfe3e3">
+  <img src="https://github.com/user-attachments/assets/bcb46bc8-33a0-49d9-b90c-a180d8e69b53">
 </details>
 <details>
   <summary>代理配置</summary>
-  <img src="https://github.com/user-attachments/assets/3a859171-0af9-4a7f-a8b7-ac8083483243">
+  <img src="https://github.com/user-attachments/assets/60bb892f-66e1-4b1b-9656-025cd1b4d45a">
 </details>
 <details>
   <summary>编辑器</summary>
-  <img src="https://github.com/user-attachments/assets/d4429880-7d56-451d-849d-484f8e5b25a2">
+  <img src="https://github.com/user-attachments/assets/b6d9af7b-d2c2-4640-95ee-1058c4cc4d95">
 </details>
 <details>
   <summary>日志</summary>
-  <img src="https://github.com/user-attachments/assets/5d78c98d-f818-47a0-83dc-c88d007df51a">
+  <img src="https://github.com/user-attachments/assets/3c8260fe-ad7f-4e7d-bb56-e81898106469">
 </details>
 
 ## ⚙️界面介绍
@@ -123,9 +123,31 @@
 
 #### 访问控制说明
 
-1. 同一行内不同的列之间取`或`。
-2. 流量未匹配到任何规则时，将不被代理。
-3. 访问控制未添加任何规则时，任何流量都将不被代理。
+1. 行内不同的列之间取`或`。
+2. 行内任一匹配项留空时，将忽略该匹配项。
+3. 行内所有匹配项同时留空时，意味着忽略所有匹配项，也就是代表匹配任意流量。
+4. 流量未匹配到任何规则时，将不被代理。
+5. 访问控制未添加任何规则时，任何流量都将不被代理。
+
+#### 访问控制示例及贴士
+
+以局域网代理的访问控制举例（路由器代理的访问控制同理）
+
+<details>
+  <summary>代理所有</summary>
+  <img src="https://github.com/user-attachments/assets/3264e94a-af19-42be-a86f-09a5fb533793">
+</details>
+<details>
+  <summary>黑名单模式</summary>
+  <img src="https://github.com/user-attachments/assets/18978c4b-5c59-4ad4-a931-9c9f2e40ef0f">
+</details>
+<details>
+  <summary>白名单模式</summary>
+  <img src="https://github.com/user-attachments/assets/ce911e07-077c-4aeb-94a6-3a36a57a14c9">
+</details>
+
+1. 假设使用"白名单模式"，可以配置多个白名单的规则，然后通过规则的启用与否，来控制某个或某几个客户端是否被代理。
+2. 还可以同时配置"白名单模式"和"黑名单模式"的规则，通过切换规则的启用与否，来切换"模式"。
 
 #### 绕过
 
