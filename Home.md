@@ -82,13 +82,28 @@
 3. 订阅下载成功后会校验是否是正确的yaml格式，且必须包含`proxies`或`proxy-providers`，如果校验失败则不会保存。
 4. 如果订阅下载失败，将尝试使用本地文件，如果本地文件不存在，则启动失败。
 
+#### 插件与配置文件的交互
+
+以下是功能与配置项的对应
+
+|                   | 模块 | 配置项        |
+| ----------------- | ---- | ------------- |
+| Redirect          |      | redir-port    |
+| TPROXY            |      | tproxy-port   |
+| TUN               | tun  | enable/device |
+| DNS 劫持          | dns  | enable/listen |
+| Fake-IP Ping 劫持 | dns  | fake-ip-range |
+
+- 在配置文件中配置对应的配置项，后续插件读取所需参数，用于防火墙规则生成。
+- 插件的面板功能依赖`clash_api`，如未配置则面板相关功能将无法使用。
+
 ### 混入配置
 
 #### 混入选项
 
 - 用于配置混入选项，详见[Mihomo Wiki](https://wiki.metacubex.one)。
-- 其中加星项为插件运行的必要配置，其余的可以设置为空（下拉框选择`不修改`，输入框清空），设置为空的选项将不混入。
-- 追加的规则将插入到最前面
+- 选项可以设置为空（下拉框选择`不修改`，输入框清空），设置为空的选项将不混入。
+- 追加的代理节点/规则将插入到最前面
 
 ### 代理配置
 
@@ -150,6 +165,7 @@
 
 #### 绕过
 
+- 保留IP地址：配置保留 IP 地址（[说明](#关于保留 IP 地址的说明)）
 - 绕过中国大陆 IP：是否绕过中国大陆 IP。
 - 要代理的 TCP/UDP 目标端口：只代理目标端口在选中/填写的值范围内的流量。
 - 绕过 DSCP：绕过指定 DSCP 的流量。
@@ -195,6 +211,25 @@
 2. 但当用户的固件编译时启用了`dockerd`的`DOCKER_CGROUP_OPTIONS`选项，系统将使用`cgroupv1`，此时`procd`中与`cgroupv2`相关的功能会失效，从而导致绕过资源控制组功能失效。
 3. 可以通过重新挂载`cgroupv2`（需挂载到`/sys/fs/cgroup`）或卸载`cgroupfs-mount`来恢复此功能，但`docker`可能会受影响。
 4. 如情况允许，推荐将`docker`迁移到其它机器，或者用`podman`来代替。
+
+### 关于保留 IP 地址的说明
+
+在v1.24.0，保留 IP 地址从文件移动到了UCI配置，目前没有在 LuCI 中添加配置项（较为冗长），但可以通过命令修改稿，或通过修改`/etc/config/nikki`来修改。
+
+以下是示例的命令：
+
+```
+# 查看当前的保留IP地址
+uci show nikki.proxy.reserved_ip
+# 删除10.0.0.0/8
+uci del_list nikki.proxy.reserved_ip=10.0.0.0/8
+# 添加10.0.0.0/8
+uci add_list nikki.proxy.reserved_ip=10.0.0.0/8
+# 保存配置
+uci commit nikki
+# 加载配置
+reload_config
+```
 
 ### 关于核心日志的说明
 
