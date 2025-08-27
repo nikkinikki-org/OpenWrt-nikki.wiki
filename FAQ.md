@@ -96,23 +96,7 @@
 
 ## 如何更换核心？
 
-核心位于`/usr/bin/mihomo`，自行下载你想要的核心替换即可。以下是x86_64平台替换为Alpha/Smart的命令，可供参考。
-
-```
-# if you want to use the smart core, replace the owner 'MetaCubeX' with 'vernesong'
-# version
-version=$(wget -O - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/version.txt)
-# download
-wget -O mihomo-linux-amd64.gz https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-linux-amd64-$version.gz
-# extract
-gzip -d mihomo-linux-amd64.gz
-# move
-mv mihomo-linux-amd64 /usr/bin/mihomo
-# excutable
-chmod +x /usr/bin/mihomo
-# restart
-service nikki restart
-```
+核心位于`/usr/bin/mihomo`，自行下载你想要的核心替换即可。
 
 ## 自动下载面板/GeoX数据失败，我想手动上传面版/GeoX 数据库，应该怎么做？
 
