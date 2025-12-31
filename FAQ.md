@@ -11,14 +11,14 @@
 ## 插件日志提示`timeout, tun device is not online`
 
 1. 使用TUN模式时插件需等待TUN设备创建后才可进行后续步骤。
-2. 出现此情况通常是因为设备性能不足或配置文件过于复杂，可以通过在路由器Shell运行`uci set nikki.proxy.tun_timeout=60 && uci commit`，调整超时时长，`60`可以改为你需要的数字。
+2. 出现此情况通常是因为设备性能不足或配置文件过于复杂，可以通过修改`代理配置 -> 杂项 -> TUN 等待超时`调整超时时长。
 3. 也有可能是因为核心启动失败，请查看核心日志进行确认。
 
 ## 插件日志提示`hijack failed`
 
-1. 确认[环境](https://github.com/nikkinikki-org/OpenWrt-nikki?tab=readme-ov-file#prerequisites)符合要求
-2. 确保[依赖](https://github.com/nikkinikki-org/OpenWrt-nikki?tab=readme-ov-file#dependencies)正确安装
-3. 确保kmod正确加载（运行`lsmod | grep -e '^inet_diag' -e '^nft_socket' -e '^nft_tproxy' -e '^tun'`，正确加载的情况下，会输出四条信息，缺少则为未正确加载，建议更换固件）
+1. 确认[环境](https://github.com/nikkinikki-org/OpenWrt-nikki?tab=readme-ov-file#prerequisites)符合要求。
+2. 确保[依赖](https://github.com/nikkinikki-org/OpenWrt-nikki?tab=readme-ov-file#dependencies)正确安装。
+3. 确保kmod正确加载，可以运行`lsmod | grep -e '^inet_diag' -e '^nft_socket' -e '^nft_tproxy' -e '^tun'`，正确加载的情况下，会输出四条信息，缺少则为未正确加载，建议更换固件。
 
 ## 核心日志中出现直连无法连接的日志
 
@@ -27,14 +27,14 @@
 ## 核心日志中出现拒绝回环的日志
 
 1. 如此时无法上网，请关闭路由器代理再试。（常见于Linux内核版本较低或者作为容器运行的OpenWrt系统）
-2. 如果可以上网，但部分服务受影响，那么可能是核心的误判（例如哔哩哔哩直播的UDP连接），可以尝试打开`插件配置 -> 环境变量配置 -> 禁用回环检测`。
+2. 如果可以上网，但部分服务受影响，那么可能是核心的误判（例如哔哩哔哩直播的UDP连接），可以尝试打开`插件配置 -> procd 配置 -> 环境变量配置 -> 禁用回环检测`。
 
 ## Hysteria2 等部分协议出现断流/无法使用的情况
 
 检查Linux内核版本是否为6.6，如果是可以尝试以下方法（任选一种）解决
 
-1. 开启`核心环境变量配置 -> 禁用 quic-go 的通用分段卸载`，副作用是可能会减速
-2. 更换使用更高（6.12）或更低（5.15）版本的Linux内核的OpenWrt系统
+1. 开启`核心环境变量配置 -> 禁用 quic-go 的通用分段卸载`，副作用是可能会减速。
+2. 更换使用更高（6.12）或更低（5.15）版本的Linux内核的OpenWrt系统。
 
 ## 连接匹配了错误的分流规则
 
@@ -49,7 +49,7 @@
 
 ## 如何绕过指定的目标端口
 
-`要代理的目标端口`选项支持设置范围，假设你要绕过目标端口为`22`，可以在`要代理的目标端口`填写`0-21 23-65535`。
+通过配置`要代理的目标端口`可以实现，详情请参考 Wiki 的 Home 页。
 
 ## 打开面板后只有框架，不显示信息
 
@@ -100,4 +100,5 @@
 
 ## 自动下载面板/GeoX数据失败，我想手动上传面版/GeoX 数据库，应该怎么做？
 
-插件并没有提供相关功能，但是你可以通过 SFTP 上传，默认配置下，面版在`/etc/nikki/run/ui`，GeoX 数据库在`/etc/nikki/run`，上传到对应位置并正确命名即可。注意，如果你修改了`外部控制 -> UI 路径`，面板位置需对应调整。
+1. 插件并没有提供相关功能，但是你可以通过 SFTP 上传，默认配置下，面版在`/etc/nikki/run/ui`，GeoX 数据库在`/etc/nikki/run`，上传到对应位置并正确命名即可。注意，如果你修改了`外部控制 -> UI 路径`，面板位置需对应调整。
+2. 更推荐的是迁移到规则集（MRS格式），可以获得更好的启动体验。
