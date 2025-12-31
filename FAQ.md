@@ -10,7 +10,7 @@
 
 ## 插件日志提示`timeout, tun device is not online`
 
-1. 使用TUN模式时插件需等待TUN设备创建后才可进行后续步骤。
+1. 使用TUN模式时插件需等待 TUN 设备创建后才可进行后续步骤。
 2. 出现此情况通常是因为设备性能不足或配置文件过于复杂，可以通过修改`代理配置 -> 杂项 -> TUN 等待超时`调整超时时长。
 3. 也有可能是因为核心启动失败，请查看核心日志进行确认。
 
@@ -19,6 +19,7 @@
 1. 确认[环境](https://github.com/nikkinikki-org/OpenWrt-nikki?tab=readme-ov-file#prerequisites)符合要求。
 2. 确保[依赖](https://github.com/nikkinikki-org/OpenWrt-nikki?tab=readme-ov-file#dependencies)正确安装。
 3. 确保kmod正确加载，可以运行`lsmod | grep -e '^inet_diag' -e '^nft_socket' -e '^nft_tproxy' -e '^tun'`，正确加载的情况下，会输出四条信息，缺少则为未正确加载，建议更换固件。
+4. 如上述三条确认没有问题，请创建 Issue 反馈，最好可以带上运行`service nikki restart`输出的错误信息。
 
 ## 核心日志中出现直连无法连接的日志
 
