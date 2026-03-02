@@ -5,12 +5,6 @@
 ## [📃更新日志](Changelog)
 
 ## 🖥️界面预览
-<img width="1398" height="852" alt="图片" src="" />
-<img width="1398" height="852" alt="图片" src="" />
-<img width="1398" height="852" alt="图片" src="" />
-<img width="1398" height="852" alt="图片" src="" />
-<img width="1398" height="852" alt="图片" src="" />
-<img width="1398" height="852" alt="图片" src="" />
 
 <details>
   <summary>插件配置</summary>
