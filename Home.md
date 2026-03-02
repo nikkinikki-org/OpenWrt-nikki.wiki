@@ -5,30 +5,36 @@
 ## [📃更新日志](Changelog)
 
 ## 🖥️界面预览
+<img width="1398" height="852" alt="图片" src="" />
+<img width="1398" height="852" alt="图片" src="" />
+<img width="1398" height="852" alt="图片" src="" />
+<img width="1398" height="852" alt="图片" src="" />
+<img width="1398" height="852" alt="图片" src="" />
+<img width="1398" height="852" alt="图片" src="" />
 
 <details>
   <summary>插件配置</summary>
-  <img src="https://github.com/user-attachments/assets/b8183673-ab41-4007-a38c-35276bc03dc2">
+  <img src="https://github.com/user-attachments/assets/856a04b2-3a8e-4e4d-8607-9e5c6b17bdb8">
 </details>
 <details>
   <summary>配置文件</summary>
-  <img src="https://github.com/user-attachments/assets/ff707233-6043-4a4e-ab8e-2d6792a75104">
+  <img src="https://github.com/user-attachments/assets/a6982814-f014-426c-b19b-f35de6d15bc4">
 </details>
 <details>
   <summary>混入配置</summary>
-  <img src="https://github.com/user-attachments/assets/bcb46bc8-33a0-49d9-b90c-a180d8e69b53">
+  <img src="https://github.com/user-attachments/assets/86707323-2a58-4045-b693-65878f8b92e9">
 </details>
 <details>
   <summary>代理配置</summary>
-  <img src="https://github.com/user-attachments/assets/60bb892f-66e1-4b1b-9656-025cd1b4d45a">
+  <img src="https://github.com/user-attachments/assets/9ce73234-2093-4e25-a115-634cf18c3f7b">
 </details>
 <details>
   <summary>编辑器</summary>
-  <img src="https://github.com/user-attachments/assets/b6d9af7b-d2c2-4640-95ee-1058c4cc4d95">
+  <img src="https://github.com/user-attachments/assets/eb75fe26-8952-426d-a2de-623521f5e204">
 </details>
 <details>
   <summary>日志</summary>
-  <img src="https://github.com/user-attachments/assets/3c8260fe-ad7f-4e7d-bb56-e81898106469">
+  <img src="https://github.com/user-attachments/assets/37f479bf-2755-427a-ae14-3b3885c65dd3">
 </details>
 
 ## ⚙️界面介绍
@@ -98,16 +104,17 @@
 
 以下是功能与配置项的对应
 
-|                   | 模块 | 配置项        |
-| ----------------- | ---- | ------------- |
-| Redirect          |      | redir-port    |
-| TPROXY            |      | tproxy-port   |
-| TUN               | tun  | enable/device |
-| DNS 劫持          | dns  | enable/listen |
-| Fake-IP Ping 劫持 | dns  | fake-ip-range |
+|                   | 模块              | 配置项        |
+| ----------------- | ----------------- | ------------- |
+| Redirect          | 顶层 或 listeners | redir-port    |
+| TPROXY            | 顶层 或 listeners | tproxy-port   |
+| TUN               | tun 或 listeners  | enable/device |
+| DNS 劫持          | dns               | enable/listen |
+| Fake-IP Ping 劫持 | dns               | fake-ip-range |
 
 - 在配置文件中配置对应的配置项，后续插件读取所需参数，用于防火墙规则生成。
-- 插件的面板功能依赖`clash_api`，如未配置则面板相关功能将无法使用。
+- 如果顶层配置和 `listeners` 中都配置了，优先使用顶层配置中的。
+- 插件的面板功能依赖`api`，如未配置则面板相关功能将无法使用。
 
 ### 混入配置
 
@@ -124,10 +131,10 @@
 #### 代理配置
 
 - 启用：是否启用代理。
+- TCP/UDP 代理模式：设置 TCP/UDP 代理模式，TCP 可选 Redirect/TPROXY/TUN，UDP 可选 TPROXY/TUN。
 - IPv4/IPv6 DNS 劫持：是否启用 IPv4/IPv6 DNS 劫持。
 - IPv4/IPv6 代理：是否启用 IPv4/IPv6 代理。
 - Fake-IP Ping 劫持：是否启用 Fake-IP Ping 劫持。
-- TCP/UDP 代理模式：设置 TCP/UDP 代理模式，TCP 可选 Redirect/TPROXY/TUN，UDP 可选 TPROXY/TUN。
 
 #### 路由器代理
 
@@ -184,17 +191,16 @@
 
 #### 杂项
 
-- 保留IP地址：配置保留 IP 地址。
+- 保留 IP 地址：配置保留 IP 地址。
 - TUN 等待超时：等待 TUN 设备上线的超时时长，单位为秒
 - TUN 等待超时：等待 TUN 设备上线的检测间隔，单位为秒
 
 ### 编辑器
 
 - 可编辑上传的配置文件/订阅的本地文件/用于混入的文件/用于启动的配置文件。
-- 可编辑 IPv4/IPv6 保留地址。
 - 保存按钮将仅保存文件内容。
-- 保存并应用按钮将保存文件内容并重载服务。
-- 强制应用按钮将保存文件内容并重启服务。
+- 保存并应用按钮将保存文件内容并**重载**服务。
+- 强制应用按钮将保存文件内容并**重启**服务。
 
 ### 日志
 
@@ -217,7 +223,7 @@
 ### 关于DNS劫持的说明
 
 1. 仅劫持IPv4或IPv6的DNS请求时，部分机器由于DNS查询策略，同时查询双栈DNS，如果没有被劫持的DNS先响应，会导致DNS污染/分流错误的的情况发生。因此，即使仅代理IPv4或IPv6流量时，也建议开启双栈DNS劫持，除非你能确保上述情况不会发生（例如完全禁用了IPv6，此时仅开启IPv4 DNS劫持不会出现上述问题）。
-2. 请自行关闭`网络 -> DHCP/DNS -> DNS 重定向`这一选项，否则会导致DNS污染/分流错误的的情况发生。（如无此项请忽略）。
+2. 请自行关闭`网络 -> DHCP/DNS -> DNS 重定向`这一选项，否则可能会导致DNS污染/分流错误的的情况发生。（如无此项请忽略）。
 
 ### 关于IPv6代理的说明
 
