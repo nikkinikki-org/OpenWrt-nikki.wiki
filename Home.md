@@ -28,7 +28,7 @@
 </details>
 <details>
   <summary>日志</summary>
-  <img src="https://github.com/user-attachments/assets/37f479bf-2755-427a-ae14-3b3885c65dd3">
+  <img src="https://github.com/user-attachments/assets/db06a4cd-2cc3-4f99-b2a5-4adfad291146">
 </details>
 
 ## ⚙️界面介绍
@@ -198,6 +198,7 @@
 
 ### 日志
 
+- 配置日志的定时清除。
 - 查看插件/核心的日志。
 - 清空插件/核心的日志。
 - 生成并下载调试日志。
@@ -229,7 +230,3 @@
 2. 但当用户的固件编译时启用了`dockerd`的`DOCKER_CGROUP_OPTIONS`选项，系统将使用`cgroupv1`，此时`procd`中与`cgroupv2`相关的功能会失效，从而导致绕过资源控制组功能失效。
 3. 可以通过重新挂载`cgroupv2`（需挂载到`/sys/fs/cgroup`）或卸载`cgroupfs-mount`来恢复此功能，但`docker`可能会受影响。
 4. 如情况允许，推荐将`docker`迁移到其它机器，或者用`podman`来代替。
-
-### 关于核心日志的说明
-
-目前暂未实现定时/按大小清理核心日志的功能，建议启用定时重启或者设置更高的核心日志级别以确保核心日志不会过大。
