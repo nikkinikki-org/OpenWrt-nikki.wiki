@@ -28,7 +28,7 @@
 </details>
 <details>
   <summary>日志</summary>
-  <img src="https://github.com/user-attachments/assets/db06a4cd-2cc3-4f99-b2a5-4adfad291146">
+  <img src="https://github.com/user-attachments/assets/ce687918-5ea3-4b44-b2a2-32542542ec66">
 </details>
 
 ## ⚙️界面介绍
